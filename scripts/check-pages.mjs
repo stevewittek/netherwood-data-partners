@@ -170,6 +170,11 @@ for (const route of expected) {
     assert.ok(product, 'Catalog entry ' + route);
     assert.ok(html.includes(product.name), 'Product name ' + route);
     assert.ok(html.includes(product.status), 'Product status ' + route);
+    assert.ok(documents.get("/products/").includes(`href="${product.productUrl}"`), 'Product listed ' + route);
+    for (const { title, url } of product.detailLinks ?? []) {
+      assert.ok(html.includes(`href="${escape(url)}"`) && html.includes(escape(title)), 'Product resource ' + url);
+      await checkUrl(url, route);
+    }
     for (const key of ['githubUrl', 'docsUrl', 'downloadUrl']) {
       if (product[key]) {
         assert.equal(new URL(product[key]).protocol, 'https:');

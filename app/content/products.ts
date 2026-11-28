@@ -29,6 +29,7 @@ export type Product = {
   docsUrl?: string;
   downloadUrl?: string;
   productUrl: string;
+  detailLinks?: { title: string; url: string }[];
   openSource: boolean;
   sourceAvailable?: boolean;
   featured: boolean;
@@ -60,6 +61,39 @@ export const productsMetadata = {
 };
 
 export const products: Product[] = [
+  {
+    id: "assistant-trainer",
+    slug: "assistant-trainer",
+    name: "Assistant Trainer",
+    shortName: "Assistant Trainer",
+    status: "Development preview",
+    category: "Thoroughbred barn management",
+    summary: "Track a horse’s workouts, care, and paperwork in one barn record.",
+    description: [
+      "Use the barn board to see what is due across your horses. Open a horse’s record to review its workout history, care notes, and paperwork."
+    ],
+    platforms: ["Mobile", "Web"],
+    productUrl: "/products/assistant-trainer/",
+    detailLinks: [
+      { title: "App support", url: "/assistant-trainer/support.html" },
+      { title: "Privacy notice", url: "/assistant-trainer/privacy.html" }
+    ],
+    openSource: false,
+    featured: false,
+    featureHeading: "Working with a horse’s record",
+    features: [
+      {
+        title: "Care and paperwork",
+        detail: "Schedule a farrier visit, record a concern, or attach paperwork to a horse’s history."
+      },
+      {
+        title: "Barn reports",
+        detail: "Print a report for one horse or for the whole barn."
+      }
+    ],
+    availabilityNote: "Assistant Trainer is in development. The current pilot keeps horse records and attachments on the device where you enter them.",
+    support: "For help with a barn record or printed report, include your app version and the steps you took."
+  },
   {
     id: "queryvault",
     slug: "queryvault",

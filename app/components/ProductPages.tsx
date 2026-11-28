@@ -66,7 +66,8 @@ function ProductLinks({ product, includeDetail = true }: {
     !includeDetail &&
     !product.githubUrl &&
     !product.docsUrl &&
-    !product.downloadUrl
+    !product.downloadUrl &&
+    !product.detailLinks?.length
   )
     return null;
   return (
@@ -76,6 +77,9 @@ function ProductLinks({ product, includeDetail = true }: {
           Learn more <span aria-hidden="true">↗</span>
         </a>
       )}
+      {!includeDetail && product.detailLinks?.map(({ title, url }) => (
+        <a key={url} href={url}>{title}</a>
+      ))}
       {product.githubUrl && (
         <a href={product.githubUrl} target="_blank" rel="noreferrer">
           View source <span aria-hidden="true">↗</span>
@@ -203,7 +207,7 @@ export function ProductsIndex() {
         </div>
         <div className="products-hero-copy">
           <p>
-            I build software for problems I encounter in database work and while running. Each product connects useful information to a specific task.
+            Explore software for managing a racing barn, following a workout, and investigating SQL Server performance.
           </p>
           <p>
             Check each product’s availability before getting started.
@@ -222,10 +226,10 @@ export function ProductsIndex() {
         <div className="products-section-heading">
           <div>
             <p className="eyebrow">Current products</p>
-            <h2>Running data and database tools.</h2>
+            <h2>Apps and database tools.</h2>
           </div>
           <p>
-            Motion Relay relays live Garmin metrics right to your phone. QueryVault and PageMover support database investigation.
+            Assistant Trainer organizes horse records. Motion Relay brings Garmin readings to your phone. QueryVault and PageMover support database investigation.
           </p>
         </div>
         <ProductGrid />
