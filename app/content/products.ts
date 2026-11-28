@@ -75,6 +75,7 @@ export const products: Product[] = [
     platforms: ["Mobile", "Web"],
     productUrl: "/products/assistant-trainer/",
     detailLinks: [
+      { title: "Open pilot", url: "https://assistant-trainer.netherwooddatapartners.com/" },
       { title: "App support", url: "/assistant-trainer/support.html" },
       { title: "Privacy notice", url: "/assistant-trainer/privacy.html" }
     ],
@@ -91,7 +92,7 @@ export const products: Product[] = [
         detail: "Print a report for one horse or for the whole barn."
       }
     ],
-    availabilityNote: "Assistant Trainer is in development. The current pilot keeps horse records and attachments on the device where you enter them.",
+    availabilityNote: "Sign in with an approved account to use the pilot. The public facility directory reads from Azure SQL. Private barn records and attachments stay on the device where you enter them.",
     support: "For help with a barn record or printed report, include your app version and the steps you took."
   },
   {
