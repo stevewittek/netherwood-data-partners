@@ -2,7 +2,7 @@ import { hangDadProduct } from "../content/hang-in-there-dad";
 import {
   featuredProducts,
   getProduct,
-  products,
+  listedProducts, whiteMuleProduct,
   type Product,
 } from "../content/products";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
@@ -73,8 +73,8 @@ function ProductLinks({ product, includeDetail = true }: {
   return (
     <div className="product-links">
       {includeDetail && (
-        <a className="product-link-primary" href={product.productUrl} aria-label={`Learn more about ${product.name}`}>
-          Learn more <span aria-hidden="true">↗</span>
+        <a className="product-link-primary" href={product.productUrl} aria-label={product === whiteMuleProduct ? "Play The White Mule Outfit on Reddit" : `Learn more about ${product.name}`}>
+          {product === whiteMuleProduct ? "Play on Reddit" : "Learn more"} <span aria-hidden="true">↗</span>
         </a>
       )}
       {!includeDetail && product.detailLinks?.map(({ title, url }) => (
@@ -92,7 +92,7 @@ function ProductLinks({ product, includeDetail = true }: {
       )}
       {product.downloadUrl && (
         <a href={product.downloadUrl}>
-          Download <span aria-hidden="true">↓</span>
+          {product.id === "assistant-trainer" ? "Join the iPhone beta on TestFlight" : "Download source ZIP"} <span aria-hidden="true">↓</span>
         </a>
       )}
     </div>
@@ -108,27 +108,26 @@ function PlatformMark({ platform }: { platform: string }) {
 function MotionRelayPlatformLinks() {
   return <ul className="motion-platform-links" aria-label="Motion Relay apps">
     {Object.entries(motionRelayDownloads).map(([platform, entry]) => {
-      const available = entry.available && entry.url;
       const label = platform === "garmin" ? "Garmin" : platform === "iphone" ? "iPhone" : "Android";
-      return <li key={platform}><a href={available ? entry.url! : motionRelayRoutes.access}
-        aria-label={available ? "Garmin Connect IQ — Motion Relay" : `${label} — request Motion Relay access`}
-        target="_blank" rel="noreferrer">
-        <PlatformMark platform={platform} /><span><strong>{label}</strong>{" "}<small>{available ? platform === "garmin" ? "Connect IQ" : platform === "iphone" ? "App Store" : "Google Play" : "Request access"}</small></span>
-      </a></li>;
+      const content = <><PlatformMark platform={platform} /><span><strong>{label}</strong>
+        <small>{entry.available ? entry.storeName : "Not yet public"}</small></span></>;
+      return <li key={platform}>{entry.available && entry.url
+        ? <a href={entry.url} target="_blank" rel="noreferrer">{content}</a>
+        : <div>{content}</div>}</li>;
     })}
   </ul>;
 }
 
-function MotionRelayDownloads() {
+export function MotionRelayDownloads() {
   return (
     <section className="product-downloads studio-wrap" aria-labelledby="motion-downloads-title">
       <div>
         <p className="eyebrow motion-download-brand"><img src="/images/motion-relay/motion-relay-icon.webp" alt="" width="40" height="40" loading="lazy" />Get Motion Relay</p>
-        <h2 id="motion-downloads-title">Your watch. Your phone. Your workout.</h2>
-        <p>Add the Garmin data field to your activity and install Motion Relay on your phone. Use the links below to get started.</p>
+        <h2 id="motion-downloads-title">Watch and phone apps.</h2>
+        <p>Install TestFlight on your iPhone, then open the iPhone link below to join the beta. Add the Connect IQ data field to your Garmin watch.</p>
       </div>
       <MotionRelayPlatformLinks />
-      <p className="product-download-note"><a href={motionRelayRoutes.access}>Get an installation link</a> or <a href={motionRelayRoutes.setup}>follow the setup guide</a>.</p>
+      <p className="product-download-note">The iPhone app is awaiting App Store review. The beta is for US residents age 18 and older. <a href={motionRelayRoutes.setup}>Follow the setup guide</a>.</p>
     </section>
   );
 }
@@ -174,7 +173,6 @@ export function ProductCard({
             <li key={platform}>{platform}</li>
           ))}
         </ul>}
-        {product.downloadExperience === "motion-relay" && <p className="motion-store-note"><a href={motionRelayRoutes.access}>Get Motion Relay</a>.</p>}
         <ProductLinks product={product} />
       </div>
     </article>
@@ -182,7 +180,7 @@ export function ProductCard({
 }
 
 export function ProductGrid({ home = false }: { home?: boolean }) {
-  const entries = [...(home ? featuredProducts : products)].sort((a, b) =>
+  const entries = [...(home ? featuredProducts : listedProducts)].sort((a, b) =>
     Number(b.id === "garmin-ai-connector") - Number(a.id === "garmin-ai-connector"),
   );
   return (
@@ -229,7 +227,7 @@ export function ProductsIndex() {
             <h2>Apps and database tools.</h2>
           </div>
           <p>
-            Assistant Trainer organizes horse records. Motion Relay brings Garmin readings to your phone. QueryVault and PageMover support database investigation.
+            Assistant Trainer organizes horse records. Motion Relay brings Garmin readings to your phone. QueryVault preserves SQL Server performance history.
           </p>
         </div>
         <ProductGrid />
@@ -239,7 +237,7 @@ export function ProductsIndex() {
           <div><p className="eyebrow">Just for fun</p><h2 id="fun-projects-title">Fun Projects</h2></div>
           <p>Not everything we build has to solve a business problem. Sometimes it&apos;s just about making something fun.</p>
         </div>
-        <div className="product-grid"><ProductCard product={hangDadProduct} /></div>
+        <div className="product-grid"><ProductCard product={hangDadProduct} /><ProductCard product={whiteMuleProduct} /></div>
       </section>
       <section className="products-contact studio-wrap">
         <p>Developed by Netherwood Data Partners</p>
@@ -344,7 +342,6 @@ export function ProductDetailPage({ slug }: { slug: string }) {
       </section>}
       {product.downloadExperience === "motion-relay" && <MotionRelayQuestions />}
       {product.downloadExperience === "motion-relay" && <MotionRelayDownloads />}
-      {product.downloadExperience === "motion-relay" && <section className="product-detail-overview studio-wrap" id="beta-signup"><div><h2>Get started.</h2></div><div className="product-prose"><p>Choose your phone and request an installation link.</p><a className="studio-text-link" href={motionRelayRoutes.access}>Get Motion Relay</a></div></section>}
       {product.setup && product.setup.notes.length > 0 && (
         <section className="product-detail-overview studio-wrap">
           <div>

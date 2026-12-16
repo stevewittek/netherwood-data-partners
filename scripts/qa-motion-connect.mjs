@@ -50,39 +50,16 @@ try {
   }
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(base + "/products/garmin-ai-connector/", { waitUntil: "networkidle" });
-  for (const link of await page.getByRole("link", { name: "Garmin Connect IQ — Motion Relay", exact: true }).all())
-    assert.equal(await link.getAttribute("href"), motionRelayDownloads.garmin.url);
-  for (const platform of ["iPhone", "Android"])
-    for (const link of await page.getByRole("link", { name: `${platform} — request Motion Relay access`, exact: true }).all())
-      assert.equal(await link.getAttribute("href"), motionRelayRoutes.access);
-  const text = await page.locator("body").innerText();
-  assert.equal((text.match(/\bbeta\b/gi) || []).length, 1, "One visible product status marker");
-  assert.ok(!/missing sensor|missing metric|free during|private phone preview|freshness limits/i.test(text), "Product page uses public release copy");
-  await page.getByRole("link", { name: /^Get Motion Relay/ }).first().click();
-  await page.waitForURL(base + motionRelayRoutes.access);
-  assert.equal(await page.locator("#beta-signup").count(), 1);
-  assert.equal(await page.getByLabel("Phone platform").getAttribute("required"), "");
-  assert.equal(await page.getByLabel("Garmin watch model").getAttribute("required"), "");
-  assert.equal(await page.getByLabel(/Optional: I can also test ChatGPT Voice/).getAttribute("required"), null);
-  let betaPayload;
-  await page.route("https://submit-form.com/**", async (route) => {
-    betaPayload = route.request().postDataJSON();
-    await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
-  });
-  await page.getByLabel("Name").fill("Synthetic Beta Tester");
-  await page.getByLabel("Email").fill("beta-tester@example.invalid");
-  await page.getByLabel("Phone platform").selectOption("Android");
-  await page.getByLabel("Garmin watch model").fill("Synthetic Garmin Model");
-  await page.getByLabel(/pre-release testing/).check();
-  await page.getByRole("button", { name: "Request an invitation" }).click();
-  await page.getByText(/Your request has been received/).waitFor();
-  assert.equal(betaPayload.source, "Motion Relay beta tester signup");
-  assert.equal(betaPayload.phone_platform, "Android");
-  assert.equal(betaPayload.garmin_watch_model, "Synthetic Garmin Model");
-  assert.equal(betaPayload.chatgpt_voice_available, undefined, "Phone-only testers can request access without Voice");
-  assert.equal(betaPayload.beta_testing_acknowledged, "confirmed");
-  assert.equal(await page.getByLabel("Email").inputValue(), "");
-  assert.equal(await page.getByLabel(/United States resident age 18/).getAttribute("required"), "");
+  for (const route of ["/products/", motionRelayRoutes.product, motionRelayRoutes.access]) {
+    await page.goto(base + route, { waitUntil: "networkidle" });
+    const platforms = page.locator(".motion-platform-links");
+    for (const entry of Object.values(motionRelayDownloads)) {
+      if (entry.available) assert.equal(await platforms.locator(`a[href="${entry.url}"]`).count(), 1);
+    }
+    assert.equal(await platforms.locator("a").count(), 2);
+    assert.match(await platforms.innerText(), /Not yet public/);
+    assert.equal(await page.locator("#beta-signup, form").count(), 0);
+  }
   await page.goto(base + "/products/garmin-ai-connector/", { waitUntil: "networkidle" });
   await page.keyboard.press("Tab");
   assert.equal((await page.locator(":focus").textContent()).trim(), "Skip to content");
