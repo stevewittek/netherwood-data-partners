@@ -17,9 +17,9 @@
         {
           "title": "Your phone and optional health access",
           "paragraphs": [
-            "The current iPhone 0.3.0 (45) and Android 0.3.3 (9) beta builds can save one current or last workout on the phone. The record contains validated workout measurements and session information and can remain after the app restarts. A confirmed new workout replaces the previous record. This is not a permanent workout archive, and gaps or an unconfirmed ending can remain. Garmin records your activity separately.",
+            "With Metrics access, supported iPhone and Android builds can save one current or last workout on the phone. The record contains validated workout measurements and session information and can remain after the app restarts. A confirmed new workout replaces the previous record. This is not a permanent workout archive, and gaps or an unconfirmed ending can remain. Garmin records your activity separately.",
             "The saved workout uses app-private storage, with iOS Data Protection on iPhone and encrypted workout content protected by Android Keystore on Android. The apps exclude this store from their app backup mechanisms. The retained chart series is not uploaded to the connector or optional compact-summary backup; separately enabled live sharing is described below. Recording and chart access require confirmed account access. Phone-lock, recovery and deletion behavior still require testing on each device; these controls do not promise uninterrupted recording or complete erasure of every copy.",
-            "Apple Health integration is disabled in these current beta builds. They do not request Health access, read Health data or share a Health summary. Older installed iPhone builds may still have local read access until updated; you can revoke it in iPhone Settings. Motion Relay does not write Health data or request workout routes. Garmin watch measurements and assistant sharing remain separate."
+            "Apple Health integration is disabled in the current phone apps. They do not request Health access, read Health data or share a Health summary. Older installed iPhone builds may still have local read access until updated. You can revoke it in iPhone Settings. Motion Relay does not write Health data or request workout routes. Garmin watch measurements and assistant sharing remain separate."
           ],
           "links": []
         },
@@ -27,7 +27,17 @@
           "title": "Sharing with your assistant",
           "paragraphs": [
             "Live assistant sharing is optional. When you enable it, Motion Relay sends eligible measurements over HTTPS to its connector. Separately authorizing a ChatGPT connection allows ChatGPT to retrieve permitted results. Opening ChatGPT alone does not authorize access.",
-            "Garmin, Apple, Google and OpenAI/ChatGPT operate their own services. Their account records, activity history and conversations are governed by their own controls. Stopping Motion Relay sharing does not erase data already included in an assistant conversation. The separately planned in-app coach is not enabled by these policies."
+            "Garmin, Apple, Google and OpenAI/ChatGPT operate their own services. Their account records, activity history and conversations are governed by their own controls. Stopping Motion Relay sharing does not erase data already included in an assistant conversation."
+          ],
+          "links": []
+        },
+        {
+          "title": "Optional in-app coaching",
+          "paragraphs": [
+            "In-app coaching works separately from your ChatGPT connection. If you enable coaching and ask a question, Motion Relay sends the question, selected recent workout readings, your workout goal if set, and coaching preferences to OpenAI to generate a reply. Readings can include heart rate, pace, distance, cadence and power. We also process usage records to apply account limits.",
+            "On supported Android devices, voice questions use microphone permission and on-device speech recognition. You can review the text and discard it or send it. Motion Relay does not send the recording to OpenAI. Leave personal details out of your question.",
+            "On Android, local lap announcements use speech on your phone. If you separately turn on AI lap feedback, lap markers can send coaching requests automatically while the workout screen is open. Turn off AI lap feedback to stop those requests. Your voice and lap settings are saved on the phone.",
+            "Motion Relay requests that OpenAI not store coaching responses for later retrieval. OpenAI may retain data for abuse monitoring under its own policies. Clearing a workout on your phone does not erase information already sent."
           ],
           "links": []
         },
@@ -35,6 +45,8 @@
           "title": "Accounts and optional compact backup",
           "paragraphs": [
             "Account services handle an opaque user identifier, an optional nickname, device and authorization records, consent choices, feature access and credential-expiration information. Protected credentials are used to authenticate requests; server authorization records use credential hashes. Motion Relay does not receive your Garmin, Apple, Google or ChatGPT password.",
+            "Sign-in options vary by version. If you use email, we send your address to our email delivery service to deliver a one-time code. We verify the code and use a protected identifier derived from your address to recognize the account when you return. The code expires after five minutes.",
+            "Where available, signing in with Google or Apple sends a signed identity token to Motion Relay. We verify it and use a protected identifier derived from your provider account to sign you in or link the account you choose. For Apple sign-in, we may retain an encrypted token to revoke access when you delete your account. Signing out on one phone leaves the account in place.",
             "Where offered, compact completed-activity backup requires separate consent and sends completed summaries to the account service. It is different from a complete chart series: it does not upload raw five-second samples or GPS routes. Turning off backup stops future backup; it does not itself delete earlier summaries. Use account deletion to request removal of linked records. Availability and controls can differ between phone platforms."
           ],
           "links": []
@@ -90,7 +102,8 @@
             }
           ]
         }
-      ]
+      ],
+      "updated": "December 16, 2026"
     },
     "terms": {
       "title": "Motion Relay terms of service",

@@ -9,7 +9,7 @@ export function MotionRelayPolicyPage({ kind }: { kind: keyof typeof policies.pa
       <SiteHeader />
       <section className="products-hero studio-wrap">
         <div><p className="eyebrow">Motion Relay</p><h1 id="main-content" tabIndex={-1}>{page.title}</h1></div>
-        <div className="products-hero-copy"><p>{page.intro}</p><p className="privacy-updated">Updated {policies.updated}.</p></div>
+        <div className="products-hero-copy"><p>{page.intro}</p><p className="privacy-updated">Updated {"updated" in page ? page.updated : policies.updated}.</p></div>
       </section>
       <section className="privacy-content studio-wrap">
         {page.sections.map((section) => (
