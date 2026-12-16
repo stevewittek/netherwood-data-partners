@@ -1,7 +1,7 @@
 import { chatbotRelease } from "./chatbot-release.mjs";
 import { gamePath, gameMetadata, gameBanner, redditGameUrl } from "../app/content/hang-in-there-dad.ts";
 import assert from "node:assert/strict";
-import { products } from "../app/content/products.ts";
+import { products, listedProducts, whiteMuleProduct } from "../app/content/products.ts";
 import { motionRelayDownloads, motionRelayRoutes } from "../app/content/motion-relay.ts";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
@@ -170,7 +170,7 @@ for (const route of expected) {
     assert.ok(product, 'Catalog entry ' + route);
     assert.ok(html.includes(product.name), 'Product name ' + route);
     assert.ok(html.includes(product.status), 'Product status ' + route);
-    assert.ok(documents.get("/products/").includes(`href="${product.productUrl}"`), 'Product listed ' + route);
+    assert.equal(documents.get("/products/").includes(`href="${product.productUrl}"`), listedProducts.includes(product), 'Product listed ' + route);
     for (const { title, url } of product.detailLinks ?? []) {
       assert.ok(html.includes(`href="${escape(url)}"`) && html.includes(escape(title)), 'Product resource ' + url);
       await checkUrl(url, route);
@@ -194,12 +194,10 @@ for (const route of expected) {
       assert.equal(product.name, "Motion Relay");
       assert.ok(html.includes(`href="${motionRelayRoutes.setup}"`), "Motion setup remains reachable");
       assert.ok(html.includes(motionRelayDownloads.garmin.url));
-      assert.ok(html.includes('id="beta-signup"'));
       const accessHtml = documents.get(motionRelayRoutes.access);
-      assert.ok(accessHtml.includes('name="phone_platform"'));
-      assert.ok(accessHtml.includes('name="garmin_watch_model"'));
-      assert.ok(accessHtml.includes('name="chatgpt_voice_available"'));
-      assert.ok(html.includes(`href="${motionRelayRoutes.access}"`), "Access link replaces store-home placeholders");
+      assert.doesNotMatch(accessHtml, /<form|Request an invitation|phone_platform/);
+      assert.ok(accessHtml.includes(motionRelayDownloads.garmin.url));
+      assert.ok(html.includes(`href="${motionRelayRoutes.access}"`));
       assert.ok(html.includes('aria-label="Motion Relay apps"'));
       for (const claim of ['Your Garmin metrics. Relayed live.',
         'Your workout on app Home', 'iPhone Lock Screen and Dynamic Island',
@@ -212,7 +210,7 @@ for (const route of expected) {
       for (const platform of Object.values(motionRelayDownloads)) {
         if (platform.available && platform.url) assert.ok(html.includes(`href="${platform.url}"`));
         else {
-          assert.ok(html.includes(`request Motion Relay access"`));
+          assert.doesNotMatch(html, /request Motion Relay access|Request access/);
           assert.ok(html.includes(`href="${motionRelayRoutes.access}"`));
           assert.ok(!html.includes('href="null"'));
         }
@@ -227,6 +225,7 @@ for (const route of expected) {
   for (const [, value] of html.matchAll(/(?:src|href)="([^"]+)"/g))
     await checkUrl(value, route);
   if (route === gamePath) {
+    assert.ok(documents.get("/products/").includes(whiteMuleProduct.productUrl));
     assert.equal(title, escape(gameMetadata.title));
     assert.ok(html.includes(`property="og:image" content="${origin}${gameBanner}"`), "Actual game social banner");
     assert.ok(html.includes(`href="${redditGameUrl}"`), "Configured public Reddit play link");

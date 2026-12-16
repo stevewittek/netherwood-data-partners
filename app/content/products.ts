@@ -57,7 +57,7 @@ export const motionRelayName = "Motion Relay";
 export const productsMetadata = {
   title: "Data Products, Apps & Developer Tools | Netherwood",
   description:
-    "Apps, database tools and data connections from Netherwood Data Partners. Explore Motion Relay, QueryVault and PageMover.",
+    "Apps, database tools and data connections from Netherwood Data Partners. Explore Motion Relay, Assistant Trainer and QueryVault.",
 };
 
 export const products: Product[] = [
@@ -66,16 +66,18 @@ export const products: Product[] = [
     slug: "assistant-trainer",
     name: "Assistant Trainer",
     shortName: "Assistant Trainer",
-    status: "Development preview",
+    status: "Beta",
     category: "Thoroughbred barn management",
+    image: { src: "/images/products/trainer.webp", width: 640, height: 640, alt: "Assistant Trainer app icon" },
+    downloadUrl: "https://testflight.apple.com/join/JyS9Qhpy",
     summary: "Track a horse’s workouts, care, and paperwork in one barn record.",
     description: [
       "Use the barn board to see what is due across your horses. Open a horse’s record to review its workout history, care notes, and paperwork."
     ],
-    platforms: ["Mobile", "Web"],
+    platforms: ["iPhone beta", "Web pilot"],
     productUrl: "/products/assistant-trainer/",
     detailLinks: [
-      { title: "Open pilot", url: "https://assistant-trainer.netherwooddatapartners.com/" },
+      { title: "Web pilot sign-in", url: "https://assistant-trainer.netherwooddatapartners.com/" },
       { title: "App support", url: "/assistant-trainer/support.html" },
       { title: "Privacy notice", url: "/assistant-trainer/privacy.html" }
     ],
@@ -92,7 +94,7 @@ export const products: Product[] = [
         detail: "Print a report for one horse or for the whole barn."
       }
     ],
-    availabilityNote: "Sign in with an approved account to use the pilot. The public facility directory reads from Azure SQL. Private barn records and attachments stay on the device where you enter them.",
+    availabilityNote: "On your iPhone, install Apple’s TestFlight app and open the beta link to join. The app is not yet on the App Store. The web pilot requires an approved account.",
     support: "For help with a barn record or printed report, include your app version and the steps you took."
   },
   {
@@ -105,7 +107,7 @@ export const products: Product[] = [
     summary: "Preserve selected SQL Server Query Store baselines across retention cleanup and database refreshes, then compare workload performance over time.",
     description: [
       "When a load-test database is refreshed or Query Store history is removed, an important performance baseline can disappear. QueryVault archives selected completed Query Store periods before that happens, preserving evidence for later investigation.",
-      "Compare comparable archived windows before and after release cycles, indexing changes, or a quarter-long technical-debt initiative. Runtime statistics, execution plans, logical reads and waits remain available through a stable reporting contract and Grafana dashboards. Validate the source and deployment outside business-critical environments before use."
+      "Compare archived windows before and after release cycles, indexing changes, or a quarter-long technical-debt initiative. Runtime statistics, execution plans, logical reads and waits remain available through a stable reporting contract and Grafana dashboards. Validate the source and deployment outside business-critical environments before use."
     ],
     platforms: [
       "SQL Server",
@@ -113,6 +115,7 @@ export const products: Product[] = [
       "PowerShell"
     ],
     githubUrl: "https://github.com/stevewittek/Databases",
+    downloadUrl: "https://codeload.github.com/stevewittek/Databases/zip/refs/heads/master",
     docsUrl: "https://github.com/stevewittek/Databases/blob/master/README.md",
     productUrl: "/products/queryvault/",
     openSource: false,
@@ -129,7 +132,7 @@ export const products: Product[] = [
         detail: "Tracks archive periods and retention, protects important baseline runs, and enables RunID-aware maintenance."
       }
     ],
-    availabilityNote: "The source repository is public for review. The current archive workflow targets databases on the same SQL Server instance. No packaged download or supported production release is advertised, and no open-source license has been selected.",
+    availabilityNote: "The ZIP contains the source files in the public Databases repository. Review the README before running any scripts. The current archive workflow targets databases on the same SQL Server instance. No packaged download or supported production release is advertised, and no open-source license has been selected.",
     support: "Contact me about QueryVault or a SQL Server question."
   },
   {
@@ -149,7 +152,7 @@ export const products: Product[] = [
     ],
     productUrl: "/products/sql-server-index-maintenance-visualizer/",
     openSource: false,
-    featured: true,
+    featured: false,
     featureHeading: "Development direction",
     features: [
       {
@@ -186,10 +189,10 @@ export const products: Product[] = [
     featureHeading: "Your readings, where you need them.",
     downloadExperience: "motion-relay",
     image: {
-      src: "/images/motion-relay/motion-connect-watch.webp",
-      alt: "Motion Relay watch artwork with a foot and three telemetry streams",
-      width: 640,
-      height: 640
+      src: "/images/products/motion-relay.webp",
+      alt: "Motion Relay. Live Garmin telemetry for the assistants you already use.",
+      width: 1024,
+      height: 500
     },
     features: [
       {
@@ -217,6 +220,18 @@ export const products: Product[] = [
     support: "For help, describe your watch, phone and the problem. Leave out private data and credentials."
   }
 ];
+
+export const listedProducts = products.filter(product => product.id !== "index-maintenance-visualizer");
+
+export const whiteMuleProduct: Product = {
+  id: "white-mule", slug: "white-mule", name: "The White Mule Outfit", shortName: "The White Mule Outfit",
+  status: "Free to Play", category: "Trading strategy",
+  summary: "Newark, 1927. You have an old truck and 35 days to pay off a debt. Read the paper, pick your cargo and decide where to sell it.",
+  description: [], platforms: ["Single player", "Reddit Game"],
+  productUrl: "https://www.reddit.com/r/WhiteMuleOutfit/comments/1xp41a9/the_white_mule_outfit/",
+  image: { src: "/images/products/white-mule.webp", width: 960, height: 541, alt: "Roadside artwork from The White Mule Outfit" },
+  openSource: false, featured: false, featureHeading: "How to play", features: [],
+};
 
 export const featuredProducts = products.filter((product) => product.featured);
 

@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { readArticleSnapshot } from "../backend/src/article-snapshot.ts";
 import { services, servicesMetadata } from "../app/content/services.ts";
 import { motionRelayDocuments } from "../app/content/motion-relay.ts";
-import { products, productsMetadata } from "../app/content/products.ts";
+import { products, listedProducts, whiteMuleProduct, productsMetadata } from "../app/content/products.ts";
 import {
   homeMetadata,
   aboutMetadata,
@@ -285,11 +285,11 @@ await page(
       url: siteUrl + "/products/",
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: [...products, hangDadProduct].map((product, index) => ({
+        itemListElement: [...listedProducts, hangDadProduct, whiteMuleProduct].map((product, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: product.name,
-          url: siteUrl + product.productUrl,
+          url: new URL(product.productUrl, siteUrl).href,
         })),
       },
     },

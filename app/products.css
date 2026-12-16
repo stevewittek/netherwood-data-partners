@@ -211,6 +211,7 @@
   color: #f8f8ef;
   background: #18352d;
 }
+.product-card .product-visual-image { height: 215px; }
 .product-visual-image {
   padding: 0;
 }
@@ -445,42 +446,6 @@
 .platform-download-disabled { cursor: not-allowed; opacity: .56; }
 .product-download-note { margin-top: 24px; color: var(--ink-soft); font-size: 13px; }
 .product-download-note a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.product-beta-signup {
-  color: #f5f5ed;
-  background: #23382f;
-}
-.product-beta-signup-layout {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 70px;
-  padding-block: 100px;
-}
-.product-beta-signup h2 { margin: 14px 0 24px; }
-.product-beta-signup > div > div:first-child > p:not(.eyebrow) {
-  max-width: 540px;
-  color: #ced7cf;
-  line-height: 1.7;
-}
-.product-beta-signup .eyebrow { color: var(--lime); }
-.product-beta-signup .contact-copy { padding-top: 0; }
-.product-beta-signup .contact-form { margin-top: 0; }
-.product-beta-signup .contact-field-wide { grid-column: 1 / -1; }
-.product-beta-signup .beta-confirmation {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 12px;
-  align-items: start;
-  color: #f5f5ed;
-  font-size: 14px;
-  line-height: 1.55;
-}
-.product-beta-signup .beta-confirmation input {
-  width: 18px;
-  height: 18px;
-  margin: 2px 0 0;
-  accent-color: var(--lime);
-}
-.product-beta-signup .contact-privacy { color: #aebdb6; }
 .product-screenshot-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -702,7 +667,6 @@
   .product-privacy > div,
   .product-detail-overview,
   .product-downloads,
-  .product-beta-signup-layout,
   .product-detail-facts,
   .product-support,
   .product-screenshots,
@@ -735,7 +699,6 @@
   .product-detail-features,
   .product-detail-overview,
   .product-downloads,
-  .product-beta-signup-layout,
   .product-detail-facts,
   .product-support,
   .product-screenshots,
@@ -750,7 +713,6 @@
   .product-feature-grid {
     grid-template-columns: 1fr;
   }
-  .product-beta-signup .contact-field-wide { grid-column: auto; }
   .product-card:last-child {
     grid-column: auto;
   }
@@ -808,7 +770,8 @@
 /* Motion Relay platform links: a single compact row at every viewport. */
 .motion-platform-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 24px 0 28px; list-style: none; max-width: 640px; }
 .motion-platform-links li { min-width: 0; }
-.motion-platform-links a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; height: 100%; padding: 10px 6px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: var(--paper); text-decoration: none; }
+.motion-platform-links :is(a, li > div) { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; height: 100%; padding: 10px 6px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: var(--paper); text-decoration: none; }
+.motion-platform-links li > div { background: transparent; border-style: dashed; }
 .motion-platform-links a:hover { border-color: var(--ink); }
 .motion-platform-links svg { width: 22px; height: 22px; flex-shrink: 0; }
 .motion-platform-links strong, .motion-platform-links small { display: block; }
@@ -819,11 +782,9 @@
 .motion-question-note { font-size: 13px; }
 @media (max-width: 480px) {
   .motion-platform-links { gap: 5px; }
-  .motion-platform-links a { flex-direction: column; gap: 5px; text-align: center; padding: 10px 3px; }
+  .motion-platform-links :is(a, li > div) { flex-direction: column; gap: 5px; text-align: center; padding: 10px 3px; }
 }
 
-.motion-store-note { margin: -14px 0 24px; color: var(--ink-soft); font-size: 12px; }
-.motion-store-note a { text-decoration: underline; text-underline-offset: 3px; }
 
 .motion-download-brand { display: flex; align-items: center; gap: 12px; }
 .motion-download-brand img { border-radius: 9px; }
