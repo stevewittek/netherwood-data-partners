@@ -83,6 +83,12 @@ export const products: Product[] = [
     ],
     openSource: false,
     featured: false,
+    screenshots: [
+      { src: "/images/products/trainer-barn.png", width: 786, height: 1704, alt: "My Barn menu with Horses above Barn tasks", caption: "1. Open Barn and choose Horses to see the horses in your barn." },
+      { src: "/images/products/trainer-horse.png", width: 786, height: 1704, alt: "Copper Lantern’s profile with the Care & workouts option", caption: "2. Select a horse. On Copper Lantern’s profile, open Care & workouts." },
+      { src: "/images/products/trainer-care.png", width: 786, height: 1704, alt: "Care actions for Copper Lantern, including Schedule farrier", caption: "3. Choose Schedule farrier to plan a visit. This sample barn already has a visit scheduled for today." },
+      { src: "/images/products/trainer-calendar.png", width: 786, height: 1704, alt: "Calendar filtered to Today and Copper Lantern, showing a farrier visit", caption: "4. Open Calendar, set View to Today and select Copper Lantern under Horse. Tap the farrier visit to see its details." }
+    ],
     featureHeading: "Working with a horse’s record",
     features: [
       {
