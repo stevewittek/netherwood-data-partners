@@ -359,9 +359,12 @@ export function ProductDetailPage({ slug }: { slug: string }) {
         <section className="product-screenshots studio-wrap">
           <div>
             <p className="eyebrow">Screenshots</p>
-            <h2>Watch preview.</h2>
+            <h2>{product.id === "assistant-trainer" ? "Find today’s farrier visit" : "Watch preview."}</h2>
+            {product.id === "assistant-trainer" && (
+              <p>Follow Copper Lantern from the barn to the calendar. These screens show a local web demo with sample records. In your own barn, choose your horse and the date of the visit.</p>
+            )}
           </div>
-          <div className="product-screenshot-grid">
+          <div className="product-screenshot-grid" data-product={product.id}>
             {product.screenshots.map((screenshot) => (
               <figure key={screenshot.src}>
                 <img
